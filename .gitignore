@@ -37,3 +37,20 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Environment / secrets ###
+.env
+*.env.local
+
+### Logs ###
+*.log
+logs/
+
+### Local database files (H2 file-mode, etc.) ###
+*.mv.db
+*.trace.db
+*.lock.db
+
+### Local server / deploy ###
+tomcat/
+apache-tomcat*/
