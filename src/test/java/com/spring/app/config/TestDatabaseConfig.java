@@ -23,7 +23,8 @@ import org.springframework.transaction.PlatformTransactionManager;
 public class TestDatabaseConfig {
 
     private static final String H2_URL =
-            "jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL";
+            "jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL;"
+                    + "DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE";
 
     private static final String H2_DRIVER = "org.h2.Driver";
 
