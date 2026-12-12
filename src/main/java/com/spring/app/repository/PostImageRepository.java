@@ -10,5 +10,5 @@ import com.spring.app.model.PostImage;
  * <p>Картинка вынесена в отдельный агрегат, поэтому используется собственный
  * репозиторий с идентификатором поста в качестве ключа.
  */
-public interface PostImageRepository extends CrudRepository<PostImage, Long> {
+public interface PostImageRepository extends CrudRepository<PostImage, Long>, PostImageRepositoryCustom {
 }
