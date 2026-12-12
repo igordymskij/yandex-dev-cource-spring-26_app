@@ -20,6 +20,7 @@
     <lombok.version>1.18.48</lombok.version>
     <junit.version>5.11.4</junit.version>
     <mockito.version>5.14.2</mockito.version>
+    <assertj.version>3.27.3</assertj.version>
     <maven.surefire.version>3.5.2</maven.surefire.version>
   </properties>
 
@@ -105,6 +106,14 @@
       <groupId>org.mockito</groupId>
       <artifactId>mockito-junit-jupiter</artifactId>
       <version>${mockito.version}</version>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- AssertJ — удобные утверждения в тестах -->
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <version>${assertj.version}</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
