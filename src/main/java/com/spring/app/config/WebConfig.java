@@ -21,18 +21,19 @@ import org.springframework.web.multipart.MultipartResolver;
 @ComponentScan("com.spring.app.controller")
 public class WebConfig implements WebMvcConfigurer {
 
-    /** Адрес фронтенда, которому разрешены cross-origin запросы. */
-    private static final String FRONTEND_ORIGIN = "http://localhost:80";
-
     /**
      * Настраивает CORS: фронтенд обращается к бэкенду с другого origin.
+     *
+     * <p>Учитываются оба варианта origin фронтенда: с явным портом 80
+     * ({@code http://localhost:80}) и без него ({@code http://localhost}),
+     * так как браузер опускает порт по умолчанию.
      *
      * @param registry реестр настроек CORS
      */
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")
-                .allowedOrigins(FRONTEND_ORIGIN)
+                .allowedOrigins("http://localhost", "http://localhost:80")
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                 .allowedHeaders("*");
     }
