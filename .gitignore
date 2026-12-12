@@ -38,22 +38,22 @@ build/
 ### Mac OS ###
 .DS_Store
 
-### Environment / secrets ###
+### Переменные окружения / секреты ###
 .env
 *.env.local
 
-### Logs ###
+### Логи ###
 *.log
 logs/
 
-### Local database files (H2 file-mode, etc.) ###
+### Локальные файлы базы данных (H2 в файловом режиме и т. п.) ###
 *.mv.db
 *.trace.db
 *.lock.db
 
-### Local server / deploy ###
+### Локальный сервер / деплой ###
 tomcat/
 apache-tomcat*/
 
-### Local-only dev notes (not for remote repo) ###
+### Локальные заметки для разработки (не для удалённого репозитория) ###
 PLAN.md

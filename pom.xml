@@ -24,21 +24,21 @@
   </properties>
 
   <dependencies>
-    <!-- Spring Framework (web MVC + core context) -->
+    <!-- Spring Framework (Web MVC + контекст приложения) -->
     <dependency>
       <groupId>org.springframework</groupId>
       <artifactId>spring-webmvc</artifactId>
       <version>${spring.version}</version>
     </dependency>
 
-    <!-- Spring Data JDBC (DAO layer) -->
+    <!-- Spring Data JDBC (слой DAO) -->
     <dependency>
       <groupId>org.springframework.data</groupId>
       <artifactId>spring-data-jdbc</artifactId>
       <version>${spring-data-jdbc.version}</version>
     </dependency>
 
-    <!-- Servlet API (provided by the container / Tomcat) -->
+    <!-- Servlet API (предоставляется контейнером / Tomcat) -->
     <dependency>
       <groupId>jakarta.servlet</groupId>
       <artifactId>jakarta.servlet-api</artifactId>
@@ -46,21 +46,21 @@
       <scope>provided</scope>
     </dependency>
 
-    <!-- JSON serialization for @ResponseBody / REST controllers -->
+    <!-- JSON-сериализация для @ResponseBody / REST-контроллеров -->
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-databind</artifactId>
       <version>${jackson.version}</version>
     </dependency>
 
-    <!-- Jackson support for java.time types -->
+    <!-- Поддержка Jackson для типов java.time -->
     <dependency>
       <groupId>com.fasterxml.jackson.datatype</groupId>
       <artifactId>jackson-datatype-jsr310</artifactId>
       <version>${jackson.version}</version>
     </dependency>
 
-    <!-- Lombok (boilerplate reduction: getters/setters/constructors) -->
+    <!-- Lombok (сокращение шаблонного кода: геттеры/сеттеры/конструкторы) -->
     <dependency>
       <groupId>org.projectlombok</groupId>
       <artifactId>lombok</artifactId>
@@ -68,7 +68,7 @@
       <scope>provided</scope>
     </dependency>
 
-    <!-- PostgreSQL JDBC driver (production database) -->
+    <!-- JDBC-драйвер PostgreSQL (основная база данных) -->
     <dependency>
       <groupId>org.postgresql</groupId>
       <artifactId>postgresql</artifactId>
@@ -76,7 +76,7 @@
       <scope>runtime</scope>
     </dependency>
 
-    <!-- H2 embedded in-memory database (tests only) -->
+    <!-- H2 — встроенная in-memory база данных (только для тестов) -->
     <dependency>
       <groupId>com.h2database</groupId>
       <artifactId>h2</artifactId>
@@ -84,7 +84,7 @@
       <scope>test</scope>
     </dependency>
 
-    <!-- Tests -->
+    <!-- Тесты -->
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
@@ -100,7 +100,7 @@
       <scope>test</scope>
     </dependency>
 
-    <!-- Mockito with JUnit 5 integration -->
+    <!-- Mockito с интеграцией с JUnit 5 -->
     <dependency>
       <groupId>org.mockito</groupId>
       <artifactId>mockito-junit-jupiter</artifactId>
@@ -137,7 +137,7 @@
         <artifactId>maven-war-plugin</artifactId>
         <version>3.4.0</version>
         <configuration>
-          <!-- allow building the war even without web.xml -->
+          <!-- разрешить сборку war без web.xml -->
           <failOnMissingWebXml>false</failOnMissingWebXml>
         </configuration>
       </plugin>
