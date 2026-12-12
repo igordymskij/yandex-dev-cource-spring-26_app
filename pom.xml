@@ -110,7 +110,8 @@
   </dependencies>
 
   <build>
-    <finalName>my_blog-back-app</finalName>
+    <!-- имя war = ROOT: приложение разворачивается в корень контекста (http://localhost:8080) -->
+    <finalName>ROOT</finalName>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
