@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
@@ -52,10 +53,13 @@ public class PostController {
     /**
      * Возвращает пост по идентификатору (страница поста).
      *
+     * <p>Поддерживаются оба метода: {@code POST} (как описано в ТЗ) и {@code GET}
+     * (используется фронтендом).
+     *
      * @param id идентификатор поста
      * @return данные поста
      */
-    @PostMapping("/{id}")
+    @RequestMapping(value = "/{id}", method = {RequestMethod.GET, RequestMethod.POST})
     public PostResponse getPost(@PathVariable Long id) {
         return postService.getPost(id);
     }
