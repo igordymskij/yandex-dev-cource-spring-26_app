@@ -54,3 +54,6 @@ logs/
 ### Local server / deploy ###
 tomcat/
 apache-tomcat*/
+
+### Local-only dev notes (not for remote repo) ###
+PLAN.md
