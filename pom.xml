@@ -53,6 +53,21 @@
       <version>${jackson.version}</version>
     </dependency>
 
+    <!-- Jackson support for java.time types -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.datatype</groupId>
+      <artifactId>jackson-datatype-jsr310</artifactId>
+      <version>${jackson.version}</version>
+    </dependency>
+
+    <!-- Lombok (boilerplate reduction: getters/setters/constructors) -->
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <version>${lombok.version}</version>
+      <scope>provided</scope>
+    </dependency>
+
     <!-- PostgreSQL JDBC driver (production database) -->
     <dependency>
       <groupId>org.postgresql</groupId>
