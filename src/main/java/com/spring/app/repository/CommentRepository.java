@@ -1,0 +1,49 @@
+package com.spring.app.repository;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.data.repository.CrudRepository;
+
+import com.spring.app.model.Comment;
+
+/**
+ * Репозиторий комментариев.
+ *
+ * <p>Помимо стандартных операций {@code CrudRepository} предоставляет выборку
+ * комментариев по посту и подсчёт их числа.
+ */
+public interface CommentRepository extends CrudRepository<Comment, Long> {
+
+    /**
+     * Возвращает комментарии поста в порядке возрастания идентификатора.
+     *
+     * @param postId идентификатор поста
+     * @return список комментариев
+     */
+    List<Comment> findByPostIdOrderByIdAsc(Long postId);
+
+    /**
+     * Возвращает комментарий по его идентификатору и идентификатору поста.
+     *
+     * @param id     идентификатор комментария
+     * @param postId идентификатор поста
+     * @return комментарий, если найден
+     */
+    Optional<Comment> findByIdAndPostId(Long id, Long postId);
+
+    /**
+     * Удаляет все комментарии поста.
+     *
+     * @param postId идентификатор поста
+     */
+    void deleteByPostId(Long postId);
+
+    /**
+     * Возвращает число комментариев поста.
+     *
+     * @param postId идентификатор поста
+     * @return количество комментариев
+     */
+    long countByPostId(Long postId);
+}
