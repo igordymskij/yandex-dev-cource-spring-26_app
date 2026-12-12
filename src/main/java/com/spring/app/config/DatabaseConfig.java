@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.PropertySource;
+import org.springframework.context.support.PropertySourcesPlaceholderConfigurer;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -20,10 +21,25 @@ import org.springframework.transaction.PlatformTransactionManager;
  *
  * <p>Создаёт источник данных PostgreSQL, шаблоны JDBC, менеджер транзакций
  * и инициализацию схемы БД при старте приложения.
+ *
+ * <p>Параметры подключения читаются из {@code db.properties}; значения можно
+ * переопределить переменными окружения (например, {@code DB_PASSWORD}).
  */
 @Configuration
 @PropertySource("classpath:db.properties")
 public class DatabaseConfig {
+
+    /**
+     * Разрешает плейсхолдеры {@code ${...}} в свойствах и аннотациях {@link Value}.
+     * Позволяет подставлять значения из {@code db.properties}, переменных окружения
+     * и системных свойств (переменные окружения имеют приоритет над дефолтами).
+     *
+     * @return конфигуратор источников свойств
+     */
+    @Bean
+    public static PropertySourcesPlaceholderConfigurer propertySourcesPlaceholderConfigurer() {
+        return new PropertySourcesPlaceholderConfigurer();
+    }
 
     @Value("${db.driver}")
     private String driverClassName;
