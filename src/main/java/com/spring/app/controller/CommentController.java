@@ -34,12 +34,18 @@ public class CommentController {
     /**
      * Возвращает комментарии поста.
      *
-     * @param postId идентификатор поста
+     * <p>Идентификатор поста принимается строкой, чтобы корректно обрабатывать
+     * запросы с невалидным значением (например, {@code undefined} от фронтенда
+     * до загрузки поста). В таком случае возвращается пустой список, а не ошибка,
+     * так как фронтенд ожидает именно JSON-массив.
+     *
+     * @param postId идентификатор поста (может быть невалидным)
      * @return список комментариев
      */
     @GetMapping
-    public List<CommentResponse> getComments(@PathVariable Long postId) {
-        return commentService.getComments(postId);
+    public List<CommentResponse> getComments(@PathVariable String postId) {
+        Long id = parseIdOrNull(postId);
+        return id == null ? List.of() : commentService.getComments(id);
     }
 
     /**
@@ -91,5 +97,19 @@ public class CommentController {
     @DeleteMapping("/{commentId}")
     public void deleteComment(@PathVariable Long postId, @PathVariable Long commentId) {
         commentService.deleteComment(postId, commentId);
+    }
+
+    /**
+     * Разбирает идентификатор поста, возвращая {@code null} для невалидных значений.
+     *
+     * @param value строковое значение идентификатора
+     * @return числовой идентификатор или {@code null}, если значение невалидно
+     */
+    private Long parseIdOrNull(String value) {
+        try {
+            return Long.valueOf(value);
+        } catch (NumberFormatException exception) {
+            return null;
+        }
     }
 }
