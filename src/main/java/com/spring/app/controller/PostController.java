@@ -111,13 +111,20 @@ public class PostController {
     /**
      * Обновляет картинку поста.
      *
+     * <p>Если файл не передан (например, фронтенд сохраняет пост без картинки),
+     * запрос завершается успешно без изменения картинки.
+     *
      * @param id    идентификатор поста
-     * @param image файл изображения
+     * @param image файл изображения (может отсутствовать)
      * @throws IOException при ошибке чтения файла
      */
     @PutMapping("/{id}/image")
-    public void updateImage(@PathVariable Long id, @RequestParam("image") MultipartFile image)
+    public void updateImage(@PathVariable Long id,
+                            @RequestParam(value = "image", required = false) MultipartFile image)
             throws IOException {
+        if (image == null || image.isEmpty()) {
+            return;
+        }
         postService.updateImage(id, image.getBytes());
     }
 
