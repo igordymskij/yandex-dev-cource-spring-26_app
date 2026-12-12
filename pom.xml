@@ -12,8 +12,15 @@
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <spring.version>6.2.1</spring.version>
+    <spring-data-jdbc.version>3.4.1</spring-data-jdbc.version>
     <jakarta.servlet.version>6.1.0</jakarta.servlet.version>
     <jackson.version>2.18.2</jackson.version>
+    <postgresql.version>42.7.4</postgresql.version>
+    <h2.version>2.3.232</h2.version>
+    <lombok.version>1.18.36</lombok.version>
+    <junit.version>5.11.4</junit.version>
+    <mockito.version>5.14.2</mockito.version>
+    <maven.surefire.version>3.5.2</maven.surefire.version>
   </properties>
 
   <dependencies>
@@ -43,7 +50,7 @@
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
-      <version>5.11.4</version>
+      <version>${junit.version}</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
