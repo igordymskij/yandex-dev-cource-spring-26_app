@@ -31,6 +31,13 @@
       <version>${spring.version}</version>
     </dependency>
 
+    <!-- Spring Data JDBC (DAO layer) -->
+    <dependency>
+      <groupId>org.springframework.data</groupId>
+      <artifactId>spring-data-jdbc</artifactId>
+      <version>${spring-data-jdbc.version}</version>
+    </dependency>
+
     <!-- Servlet API (provided by the container / Tomcat) -->
     <dependency>
       <groupId>jakarta.servlet</groupId>
