@@ -124,7 +124,7 @@ public class PostServiceImpl implements PostService {
         if (!postRepository.existsById(id)) {
             throw new NotFoundException("Пост с id=" + id + " не найден");
         }
-        postImageRepository.save(PostImage.builder().postId(id).image(image).build());
+        postImageRepository.upsert(PostImage.builder().postId(id).image(image).build());
     }
 
     @Override
