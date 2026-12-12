@@ -32,5 +32,5 @@ CREATE INDEX IF NOT EXISTS idx_comments_post_id ON comments (post_id);
 -- Картинки постов (первичный ключ совпадает с идентификатором поста).
 CREATE TABLE IF NOT EXISTS post_images (
     post_id BIGINT PRIMARY KEY REFERENCES posts (id) ON DELETE CASCADE,
-    image   BLOB   NOT NULL
+    image   BYTEA  NOT NULL
 );
