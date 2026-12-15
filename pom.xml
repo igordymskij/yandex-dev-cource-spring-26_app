@@ -12,19 +12,36 @@
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <spring.version>6.2.1</spring.version>
-    <jakarta.servlet.version>6.1.0</jakarta.servlet.version>
+    <spring-data-jdbc.version>3.4.1</spring-data-jdbc.version>
+    <jakarta.servlet.version>6.0.0</jakarta.servlet.version>
     <jackson.version>2.18.2</jackson.version>
+    <postgresql.version>42.7.4</postgresql.version>
+    <h2.version>2.3.232</h2.version>
+    <lombok.version>1.18.48</lombok.version>
+    <junit.version>5.11.4</junit.version>
+    <mockito.version>5.14.2</mockito.version>
+    <assertj.version>3.27.3</assertj.version>
+    <hamcrest.version>3.0</hamcrest.version>
+    <json-path.version>2.9.0</json-path.version>
+    <maven.surefire.version>3.5.2</maven.surefire.version>
   </properties>
 
   <dependencies>
-    <!-- Spring Framework (web MVC + core context) -->
+    <!-- Spring Framework (Web MVC + контекст приложения) -->
     <dependency>
       <groupId>org.springframework</groupId>
       <artifactId>spring-webmvc</artifactId>
       <version>${spring.version}</version>
     </dependency>
 
-    <!-- Servlet API (provided by the container / Tomcat) -->
+    <!-- Spring Data JDBC (слой DAO) -->
+    <dependency>
+      <groupId>org.springframework.data</groupId>
+      <artifactId>spring-data-jdbc</artifactId>
+      <version>${spring-data-jdbc.version}</version>
+    </dependency>
+
+    <!-- Servlet API (предоставляется контейнером / Tomcat) -->
     <dependency>
       <groupId>jakarta.servlet</groupId>
       <artifactId>jakarta.servlet-api</artifactId>
@@ -32,39 +49,157 @@
       <scope>provided</scope>
     </dependency>
 
-    <!-- JSON serialization for @ResponseBody / REST controllers -->
+    <!-- JSON-сериализация для @ResponseBody / REST-контроллеров -->
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-databind</artifactId>
       <version>${jackson.version}</version>
     </dependency>
 
-    <!-- Tests -->
+    <!-- Поддержка Jackson для типов java.time -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.datatype</groupId>
+      <artifactId>jackson-datatype-jsr310</artifactId>
+      <version>${jackson.version}</version>
+    </dependency>
+
+    <!-- Lombok (сокращение шаблонного кода: геттеры/сеттеры/конструкторы) -->
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <version>${lombok.version}</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- JDBC-драйвер PostgreSQL (основная база данных) -->
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <version>${postgresql.version}</version>
+      <scope>runtime</scope>
+    </dependency>
+
+    <!-- H2 — встроенная in-memory база данных (только для тестов) -->
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <version>${h2.version}</version>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- Тесты -->
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
-      <version>5.11.4</version>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- Spring TestContext Framework + MockMvc -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-test</artifactId>
+      <version>${spring.version}</version>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- Mockito с интеграцией с JUnit 5 -->
+    <dependency>
+      <groupId>org.mockito</groupId>
+      <artifactId>mockito-junit-jupiter</artifactId>
+      <version>${mockito.version}</version>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- AssertJ — удобные утверждения в тестах -->
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <version>${assertj.version}</version>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- Hamcrest — требуется MockMvc -->
+    <dependency>
+      <groupId>org.hamcrest</groupId>
+      <artifactId>hamcrest</artifactId>
+      <version>${hamcrest.version}</version>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- JsonPath — требуется jsonPath() в MockMvc -->
+    <dependency>
+      <groupId>com.jayway.jsonpath</groupId>
+      <artifactId>json-path</artifactId>
+      <version>${json-path.version}</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
 
   <build>
-    <finalName>my_blog-back-app</finalName>
+    <!-- имя war = ROOT: приложение разворачивается в корень контекста (http://localhost:8080) -->
+    <finalName>ROOT</finalName>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.13.0</version>
+        <configuration>
+          <release>${maven.compiler.release}</release>
+          <!-- сохранять имена параметров методов (нужно Spring MVC для @RequestParam/@PathVariable) -->
+          <parameters>true</parameters>
+          <annotationProcessorPaths>
+            <path>
+              <groupId>org.projectlombok</groupId>
+              <artifactId>lombok</artifactId>
+              <version>${lombok.version}</version>
+            </path>
+          </annotationProcessorPaths>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>${maven.surefire.version}</version>
+        <configuration>
+          <!-- Быстрый прогон по умолчанию: только H2, тесты на PostgreSQL исключены -->
+          <excludedGroups>postgres</excludedGroups>
+        </configuration>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-war-plugin</artifactId>
         <version>3.4.0</version>
         <configuration>
-          <!-- allow building the war even without web.xml -->
+          <!-- разрешить сборку war без web.xml -->
           <failOnMissingWebXml>false</failOnMissingWebXml>
         </configuration>
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <!--
+      Прогон интеграционных тестов на реальном PostgreSQL.
+      Требует поднятой БД: docker compose up -d
+      Запуск: mvn test -Ppostgres
+    -->
+    <profile>
+      <id>postgres</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <version>${maven.surefire.version}</version>
+            <configuration>
+              <!-- Запускаем только тесты на PostgreSQL -->
+              <excludedGroups combine.self="override"/>
+              <groups>postgres</groups>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>
