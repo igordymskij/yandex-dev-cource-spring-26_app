@@ -19,15 +19,19 @@ public final class TextUtils {
      * Обрезает текст до максимальной длины, добавляя многоточие,
      * если текст был длиннее предела.
      *
+     * <p>Длина считается по кодовым точкам Unicode, а не по единицам UTF-16,
+     * поэтому суррогатные пары (например, эмодзи) не разрезаются пополам.
+     *
      * @param text      исходный текст (может быть {@code null})
-     * @param maxLength максимальная длина
+     * @param maxLength максимальное число кодовых точек
      * @return обрезанный текст или исходный, если он не превышает предел
      */
     public static String truncate(String text, int maxLength) {
-        if (text == null || text.length() <= maxLength) {
+        if (text == null || text.codePointCount(0, text.length()) <= maxLength) {
             return text;
         }
-        return text.substring(0, maxLength) + ELLIPSIS;
+        int end = text.offsetByCodePoints(0, maxLength);
+        return text.substring(0, end) + ELLIPSIS;
     }
 
     /**
