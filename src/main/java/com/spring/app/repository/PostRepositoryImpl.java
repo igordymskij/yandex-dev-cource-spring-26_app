@@ -30,6 +30,9 @@ public class PostRepositoryImpl implements PostRepositoryCustom {
 
     private static final String SEARCH_BASE_SQL = "SELECT p.id, p.title, p.text, p.likes_count FROM posts p";
 
+    /** Символ экранирования для шаблона {@code LIKE}. */
+    private static final char LIKE_ESCAPE_CHAR = '\\';
+
     private final NamedParameterJdbcTemplate jdbcTemplate;
 
     public PostRepositoryImpl(NamedParameterJdbcTemplate jdbcTemplate) {
@@ -121,8 +124,10 @@ public class PostRepositoryImpl implements PostRepositoryCustom {
 
         if (!query.titleSubstring().isEmpty()) {
             where.append(where.isEmpty() ? " WHERE " : " AND ")
-                    .append("LOWER(p.title) LIKE LOWER(:titleSubstring)");
-            params.addValue("titleSubstring", "%" + query.titleSubstring() + "%");
+                    .append("LOWER(p.title) LIKE LOWER(:titleSubstring) ESCAPE '")
+                    .append(LIKE_ESCAPE_CHAR)
+                    .append("'");
+            params.addValue("titleSubstring", "%" + escapeLike(query.titleSubstring()) + "%");
         }
 
         int index = 0;
@@ -136,6 +141,25 @@ public class PostRepositoryImpl implements PostRepositoryCustom {
         }
 
         return where.toString();
+    }
+
+    /**
+     * Экранирует специальные символы шаблона {@code LIKE} ({@code %}, {@code _})
+     * и сам символ экранирования, чтобы поиск трактовал их как обычный текст.
+     *
+     * @param value исходная подстрока поиска
+     * @return подстрока с экранированными специальными символами
+     */
+    private String escapeLike(String value) {
+        StringBuilder escaped = new StringBuilder(value.length());
+        for (int i = 0; i < value.length(); i++) {
+            char ch = value.charAt(i);
+            if (ch == LIKE_ESCAPE_CHAR || ch == '%' || ch == '_') {
+                escaped.append(LIKE_ESCAPE_CHAR);
+            }
+            escaped.append(ch);
+        }
+        return escaped.toString();
     }
 
     /**

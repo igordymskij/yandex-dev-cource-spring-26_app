@@ -116,6 +116,21 @@ class PostRepositoryTest extends AbstractIntegrationTest {
     }
 
     @Test
+    void searchTreatsLikeWildcardsAsLiteralText() {
+        savePost("Скидка 50% сегодня", "текст", Set.of());
+        savePost("Обычный пост", "текст", Set.of());
+
+        List<Post> byPercent = postRepository.search("50%", 1, 10);
+        assertThat(byPercent).hasSize(1);
+        assertThat(byPercent.get(0).getTitle()).isEqualTo("Скидка 50% сегодня");
+
+        List<Post> byUnderscore = postRepository.search("_", 1, 10);
+        assertThat(byUnderscore).isEmpty();
+
+        assertThat(postRepository.countBySearch("%")).isEqualTo(1);
+    }
+
+    @Test
     void countBySearchCountsMatchingPosts() {
         savePost("Фудзияма один", "текст", Set.of("java"));
         savePost("Фудзияма два", "текст", Set.of("java"));
