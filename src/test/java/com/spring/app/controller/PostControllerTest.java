@@ -140,7 +140,7 @@ class PostControllerTest {
     }
 
     @Test
-    void updateImageWithoutFileReturns200() throws Exception {
+    void updateImageWithoutFileReturns400() throws Exception {
         long id = createPost("Пост");
         MockMultipartFile other = new MockMultipartFile("other", "x.txt", "text/plain", "x".getBytes(StandardCharsets.UTF_8));
 
@@ -148,7 +148,36 @@ class PostControllerTest {
                     request.setMethod("PUT");
                     return request;
                 }))
-                .andExpect(status().isOk());
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void updateImageWithEmptyFileReturns400() throws Exception {
+        long id = createPost("Пост");
+        MockMultipartFile empty = new MockMultipartFile("image", "empty.jpg", "image/jpeg", new byte[0]);
+
+        mockMvc.perform(multipart("/api/posts/{id}/image", id).file(empty).with(request -> {
+                    request.setMethod("PUT");
+                    return request;
+                }))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void updateImageForMissingPostReturns404() throws Exception {
+        MockMultipartFile file = new MockMultipartFile("image", "test.jpg", "image/jpeg", new byte[]{1, 2, 3});
+
+        mockMvc.perform(multipart("/api/posts/{id}/image", 9999).file(file).with(request -> {
+                    request.setMethod("PUT");
+                    return request;
+                }))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void getPostsReturns400ForInvalidPagination() throws Exception {
+        mockMvc.perform(get("/api/posts").param("search", "").param("pageNumber", "0").param("pageSize", "5"))
+                .andExpect(status().isBadRequest());
     }
 
     private long createPost(String title) throws Exception {

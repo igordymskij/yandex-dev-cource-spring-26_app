@@ -111,11 +111,12 @@ public class PostController {
     /**
      * Обновляет картинку поста.
      *
-     * <p>Если файл не передан (например, фронтенд сохраняет пост без картинки),
-     * запрос завершается успешно без изменения картинки.
+     * <p>Multipart-часть {@code image} обязательна и должна быть непустой.
+     * При отсутствии или пустом файле возвращается {@code 400}, при отсутствии
+     * поста — {@code 404}.
      *
      * @param id    идентификатор поста
-     * @param image файл изображения (может отсутствовать)
+     * @param image файл изображения
      * @throws IOException при ошибке чтения файла
      */
     @PutMapping("/{id}/image")
@@ -123,7 +124,7 @@ public class PostController {
                             @RequestParam(value = "image", required = false) MultipartFile image)
             throws IOException {
         if (image == null || image.isEmpty()) {
-            return;
+            throw new IllegalArgumentException("Файл изображения не передан или пуст");
         }
         postService.updateImage(id, image.getBytes());
     }
