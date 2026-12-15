@@ -27,6 +27,15 @@ import com.spring.app.util.TextUtils;
 @Transactional(readOnly = true)
 public class PostServiceImpl implements PostService {
 
+    /** Минимальный номер страницы. */
+    private static final int MIN_PAGE_NUMBER = 1;
+
+    /** Минимальный размер страницы. */
+    private static final int MIN_PAGE_SIZE = 1;
+
+    /** Максимальный размер страницы. */
+    private static final int MAX_PAGE_SIZE = 100;
+
     private final PostRepository postRepository;
     private final CommentRepository commentRepository;
     private final PostImageRepository postImageRepository;
@@ -41,6 +50,8 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public PostPageResponse getPosts(String search, int pageNumber, int pageSize) {
+        validatePagination(pageNumber, pageSize);
+
         List<Post> posts = postRepository.search(search, pageNumber, pageSize);
         long total = postRepository.countBySearch(search);
         int lastPage = calculateLastPage(total, pageSize);
@@ -132,6 +143,25 @@ public class PostServiceImpl implements PostService {
         return postImageRepository.findById(id)
                 .map(PostImage::getImage)
                 .orElseThrow(() -> new NotFoundException("Картинка поста id=" + id + " не найдена"));
+    }
+
+    /**
+     * Проверяет корректность параметров пагинации.
+     *
+     * @param pageNumber номер страницы
+     * @param pageSize   число постов на странице
+     * @throws IllegalArgumentException если параметры выходят за допустимые границы
+     */
+    private void validatePagination(int pageNumber, int pageSize) {
+        if (pageNumber < MIN_PAGE_NUMBER) {
+            throw new IllegalArgumentException("Номер страницы должен быть не меньше " + MIN_PAGE_NUMBER);
+        }
+        if (pageSize < MIN_PAGE_SIZE) {
+            throw new IllegalArgumentException("Размер страницы должен быть не меньше " + MIN_PAGE_SIZE);
+        }
+        if (pageSize > MAX_PAGE_SIZE) {
+            throw new IllegalArgumentException("Размер страницы не должен превышать " + MAX_PAGE_SIZE);
+        }
     }
 
     /**

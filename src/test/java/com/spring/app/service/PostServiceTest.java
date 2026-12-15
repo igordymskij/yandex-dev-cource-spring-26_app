@@ -173,6 +173,18 @@ class PostServiceTest extends AbstractIntegrationTest {
     }
 
     @Test
+    void getPostsRejectsInvalidPagination() {
+        assertThatThrownBy(() -> postService.getPosts("", 0, 10))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> postService.getPosts("", 1, 0))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> postService.getPosts("", 1, -1))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> postService.getPosts("", 1, 101))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
     void getPostsReturnsCommentsCount() {
         PostResponse created = postService.createPost(new PostCreateRequest("Пост", "Текст", Set.of()));
         // счётчик комментариев вычисляется запросом; пока комментариев нет
