@@ -15,7 +15,6 @@ import com.spring.app.dto.PostUpdateRequest;
 import com.spring.app.exception.NotFoundException;
 import com.spring.app.model.Post;
 import com.spring.app.model.PostImage;
-import com.spring.app.repository.CommentRepository;
 import com.spring.app.repository.PostImageRepository;
 import com.spring.app.repository.PostRepository;
 import com.spring.app.util.TextUtils;
@@ -37,14 +36,11 @@ public class PostServiceImpl implements PostService {
     private static final int MAX_PAGE_SIZE = 100;
 
     private final PostRepository postRepository;
-    private final CommentRepository commentRepository;
     private final PostImageRepository postImageRepository;
 
     public PostServiceImpl(PostRepository postRepository,
-                           CommentRepository commentRepository,
                            PostImageRepository postImageRepository) {
         this.postRepository = postRepository;
-        this.commentRepository = commentRepository;
         this.postImageRepository = postImageRepository;
     }
 
@@ -114,9 +110,7 @@ public class PostServiceImpl implements PostService {
         if (!postRepository.existsById(id)) {
             throw new NotFoundException("Пост с id=" + id + " не найден");
         }
-        commentRepository.deleteByPostId(id);
-        postRepository.saveTags(id, Set.of());
-        postImageRepository.deleteById(id);
+        // Комментарии, теги и картинку удаляет каскад БД (ON DELETE CASCADE).
         postRepository.deleteById(id);
     }
 

@@ -152,6 +152,27 @@ class PostRepositoryTest extends AbstractIntegrationTest {
         assertThat(found.get().getCommentsCount()).isEqualTo(1);
     }
 
+    @Test
+    void deletePostCascadesToTagsCommentsAndImage() {
+        Post saved = postRepository.save(Post.builder().title("Пост").text("Текст").build());
+        Long id = saved.getId();
+        postRepository.saveTags(id, Set.of("java"));
+        jdbcTemplate.update("INSERT INTO comments (text, post_id) VALUES (?, ?)", "Комментарий", id);
+        jdbcTemplate.update("INSERT INTO post_images (post_id, image) VALUES (?, ?)", id, new byte[]{1, 2, 3});
+
+        postRepository.deleteById(id);
+
+        assertThat(countRows("post_tags", id)).isZero();
+        assertThat(countRows("comments", id)).isZero();
+        assertThat(countRows("post_images", id)).isZero();
+    }
+
+    private int countRows(String table, Long postId) {
+        Integer count = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM " + table + " WHERE post_id = ?", Integer.class, postId);
+        return count == null ? 0 : count;
+    }
+
     private Post savePost(String title, String text, Set<String> tags) {
         Post saved = postRepository.save(Post.builder().title(title).text(text).build());
         if (!tags.isEmpty()) {
