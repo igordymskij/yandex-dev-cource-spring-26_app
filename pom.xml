@@ -161,6 +161,10 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <version>${maven.surefire.version}</version>
+        <configuration>
+          <!-- Быстрый прогон по умолчанию: только H2, тесты на PostgreSQL исключены -->
+          <excludedGroups>postgres</excludedGroups>
+        </configuration>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -173,4 +177,29 @@
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <!--
+      Прогон интеграционных тестов на реальном PostgreSQL.
+      Требует поднятой БД: docker compose up -d
+      Запуск: mvn test -Ppostgres
+    -->
+    <profile>
+      <id>postgres</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <version>${maven.surefire.version}</version>
+            <configuration>
+              <!-- Запускаем только тесты на PostgreSQL -->
+              <excludedGroups combine.self="override"/>
+              <groups>postgres</groups>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>
