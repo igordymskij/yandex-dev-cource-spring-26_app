@@ -117,10 +117,8 @@ public class PostServiceImpl implements PostService {
     @Override
     @Transactional
     public int incrementLikes(Long id) {
-        if (!postRepository.existsById(id)) {
-            throw new NotFoundException("Пост с id=" + id + " не найден");
-        }
-        return postRepository.incrementLikes(id);
+        return postRepository.incrementLikes(id)
+                .orElseThrow(() -> new NotFoundException("Пост с id=" + id + " не найден"));
     }
 
     @Override

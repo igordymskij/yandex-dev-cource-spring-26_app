@@ -102,17 +102,21 @@ public class PostRepositoryImpl implements PostRepositoryCustom {
 
     @Override
     @Transactional
-    public int incrementLikes(Long postId) {
-        jdbcTemplate.update(
+    public Optional<Integer> incrementLikes(Long postId) {
+        int updated = jdbcTemplate.update(
                 "UPDATE posts SET likes_count = likes_count + 1 WHERE id = :id",
                 Map.of("id", postId));
+
+        if (updated == 0) {
+            return Optional.empty();
+        }
 
         Integer likes = jdbcTemplate.queryForObject(
                 "SELECT likes_count FROM posts WHERE id = :id",
                 Map.of("id", postId),
                 Integer.class);
 
-        return likes == null ? 0 : likes;
+        return Optional.of(likes == null ? 0 : likes);
     }
 
     /**

@@ -92,6 +92,12 @@ class PostServiceTest extends AbstractIntegrationTest {
     }
 
     @Test
+    void incrementLikesThrowsWhenPostNotFound() {
+        assertThatThrownBy(() -> postService.incrementLikes(9999L))
+                .isInstanceOf(NotFoundException.class);
+    }
+
+    @Test
     void getPostsTruncatesTextInPreview() {
         postService.createPost(new PostCreateRequest("Пост", "A".repeat(200), Set.of()));
 

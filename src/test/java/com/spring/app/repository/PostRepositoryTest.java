@@ -59,11 +59,16 @@ class PostRepositoryTest extends AbstractIntegrationTest {
     void incrementLikesIncreasesAndReturnsNewValue() {
         Post saved = postRepository.save(Post.builder().title("Лайки").text("Текст").build());
 
-        int first = postRepository.incrementLikes(saved.getId());
-        int second = postRepository.incrementLikes(saved.getId());
+        Optional<Integer> first = postRepository.incrementLikes(saved.getId());
+        Optional<Integer> second = postRepository.incrementLikes(saved.getId());
 
-        assertThat(first).isEqualTo(1);
-        assertThat(second).isEqualTo(2);
+        assertThat(first).contains(1);
+        assertThat(second).contains(2);
+    }
+
+    @Test
+    void incrementLikesReturnsEmptyWhenPostMissing() {
+        assertThat(postRepository.incrementLikes(9999L)).isEmpty();
     }
 
     @Test

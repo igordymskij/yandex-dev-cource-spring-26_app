@@ -52,8 +52,11 @@ public interface PostRepositoryCustom {
     /**
      * Атомарно увеличивает число лайков поста на единицу.
      *
+     * <p>Если пост не существует (в том числе удалён параллельно между
+     * проверкой и обновлением), возвращает пустой {@code Optional}.
+     *
      * @param postId идентификатор поста
-     * @return новое число лайков поста
+     * @return новое число лайков или пустой {@code Optional}, если пост не найден
      */
-    int incrementLikes(Long postId);
+    Optional<Integer> incrementLikes(Long postId);
 }
